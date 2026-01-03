@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Innovation Hub | @daatofc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #7000ff;
+            --bg: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Fundo Animado */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050505 100%);
+            z-index: -1;
+        }
+
+        .orb {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: var(--secondary);
+            filter: blur(120px);
+            border-radius: 50%;
+            opacity: 0.2;
+            animation: move 20s infinite alternate;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%); }
+            to { transform: translate(100%, 50%); }
+        }
+
+        /* Navegação */
+        nav {
+            position: fixed;
+            top: 20px; left: 50%;
+            transform: translateX(-50%);
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 10px 30px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            display: flex; gap: 30px;
+            z-index: 1000;
+        }
+
+        .nav-link {
+            color: #888;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: 0.4s;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 50px;
+        }
+
+        .nav-link.active {
+            color: var(--primary);
+            background: rgba(0, 242, 255, 0.1);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 120px auto 50px;
+            padding: 0 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: emerge 1s forwards;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        /* --- BARRA DE PESQUISA TECNOLÓGICA --- */
+        .search-container {
+            max-width: 500px;
+            margin: 0 auto 60px;
+            position: relative;
+            animation: emerge 1.2s forwards;
+        }
+
+        #projectSearch {
+            width: 100%;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 15px 25px;
+            border-radius: 15px;
+            color: white;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        #projectSearch:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+            background: rgba(255, 255, 255, 0.07);
+        }
+
+        #projectSearch::placeholder {
+            color: #555;
+        }
+
+        /* Mensagem de Não Encontrado */
+        #noResults {
+            text-align: center;
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-top: 20px;
+            display: none;
+            opacity: 0.7;
+        }
+
+        /* Grid de Cards */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            position: relative;
+            transition: 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            display: block;
+        }
+
+        .card.filter-hidden {
+            display: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(0, 242, 255, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(0, 242, 255, 0.05), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .card:hover::before { transform: translateX(100%); }
+
+        .hidden { display: none; }
+
+        @keyframes emerge {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            border-radius: 30px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow">
+        <div class="orb"></div>
+    </div>
+
+    <nav>
+        <div class="nav-link active" onclick="switchTab(this, 'lab')">O Meu Laboratório</div>
+        <div class="nav-link" onclick="switchTab(this, 'about')">Sobre o Desenvolvedor</div>
+    </nav>
+
+    <div class="container">
+        <section id="lab">
+            <div class="hero">
+                <h1>@daatofc</h1>
+                <p>Onde ideias abstratas se tornam ferramentas reais.</p>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="projectSearch" placeholder="Pesquisar ferramentas..." onkeyup="filterProjects()">
+                <p id="noResults">Nenhum projeto encontrado :(</p>
+            </div>
+
+            <div class="grid" id="projectGrid">
+                <a href="https://seulinkaqui.com" target="_blank" class="card">
+                    <h3>Nexus Tool</h3>
+                    <p>Uma interface neural para organização de dados complexos com estética minimalista.</p>
+                </a>
+                
+                <a href="#" target="_blank" class="card">
+                    <h3>Quantum Script</h3>
+                    <p>Automação avançada para otimização de sistemas digitais.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="hidden">
+            <div class="about-content">
+                <div class="about-image"></div>
+                <div>
+                    <h2 style="font-size: 3rem; margin-bottom: 20px;">Eu sou o Lacerda</h2>
+                    <p style="color: #ccc; font-size: 1.1rem;">Muita gente trava na hora de falar meu nome. Dalati Lacerda... parece um quebra-cabeça, né? Hahaha. E eu entendo, de verdade. Quando a gente encontra algo que parece difícil de ler ou de entender, nosso cérebro logo busca o caminho mais curto, a opção que não dê nó na cabeça. Por isso muita gente resume para só 'Lacerda'.
+                    <br><br>
+                    Minha ideia é simples: eu fico com a parte 'complicada' (tipo o meu nome) e entrego para você só a parte gostosa e fácil de usar. Eu crio para que, no final das contas, o seu caminho seja sempre leve e totalmente descomplicado.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function switchTab(el, sectionId) {
+            document.querySelectorAll('section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            const activeSection = document.getElementById(sectionId);
+            activeSection.classList.remove('hidden');
+            el.classList.add('active');
+            
+            activeSection.style.animation = 'none';
+            activeSection.offsetHeight; 
+            activeSection.style.animation = 'emerge 0.8s forwards';
+        }
+
+        function filterProjects() {
+            const input = document.getElementById('projectSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            const noResults = document.getElementById('noResults');
+            let hasVisibleCards = false;
+
+            cards.forEach(card => {
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                const desc = card.querySelector('p').innerText.toLowerCase();
+                
+                if (title.includes(input) || desc.includes(input)) {
+                    card.classList.remove('filter-hidden');
+                    hasVisibleCards = true;
+                } else {
+                    card.classList.add('filter-hidden');
+                }
+            });
+
+            // Mostra ou esconde a mensagem de erro
+            noResults.style.display = hasVisibleCards ? 'none' : 'block';
+        }
+    </script>
+</body>
+</html>
